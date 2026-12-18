@@ -417,10 +417,10 @@ export const KeyBarRelative: Story = {
   },
 };
 
-/** Interaction: the KPI name is a link that navigates to the KPI's Jira issue; so does … → Open in Jira. */
+/** Interaction: the KPI name opens the KPI's Jira issue in a new tab; so does … → Open in Jira. */
 const openIssueSpy = fn();
 export const OpenIssue: Story = {
-  args: { useData: stub({ data: POPULATED }), onOpenIssue: openIssueSpy },
+  args: { useData: stub({ data: POPULATED }), onOpenIssueNewTab: openIssueSpy },
   play: async ({ canvasElement }) => {
     openIssueSpy.mockClear();
     const c = within(canvasElement);

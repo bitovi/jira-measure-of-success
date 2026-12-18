@@ -17,7 +17,7 @@ import {
   type TimelineFilterStore,
   type UseTimeline,
 } from '@ui/data/useTimelineData/index.js';
-import { openKpiSettings, openIssue, openIssueNewTab, getSiteUrl } from '@ui/bridge.js';
+import { openKpiSettings, openIssueNewTab, getSiteUrl } from '@ui/bridge.js';
 import { AccessRefusal } from '@ui/components/AccessRefusal/index.js';
 import { DisabledReason } from '@ui/components/DisabledReason/index.js';
 import { SpaceKey } from '@ui/components/SpaceFilter/index.js';
@@ -199,14 +199,12 @@ const keySet = (keys: readonly string[] | undefined): Set<string> => new Set(key
 export function Timeline({
   useData = useTimelineData,
   onOpenSettings = openKpiSettings,
-  onOpenIssue = openIssue,
   onOpenIssueNewTab = openIssueNewTab,
   loadSiteUrl = getSiteUrl,
   filterStore = browserTimelineFilters,
 }: {
   useData?: UseTimeline;
   onOpenSettings?: () => void | Promise<void>;
-  onOpenIssue?: (issueKey: string) => void | Promise<void>;
   onOpenIssueNewTab?: (issueKey: string) => void | Promise<void>;
   loadSiteUrl?: () => Promise<string>;
   /** where the KPI space and Work from filters are remembered (spec 11 · 08) */
@@ -698,11 +696,11 @@ export function Timeline({
                               label: 'Add a target…',
                               onSelect: () => setAddingTarget({ node, date: nextQuarterEndISO(data.today) }),
                             },
-                            { label: 'Open in Jira', onSelect: () => void onOpenIssue(node.issueKey) },
+                            { label: 'Open in Jira', onSelect: () => void onOpenIssueNewTab(node.issueKey) },
                           ]}
                         />
                       }
-                      onOpenIssue={onOpenIssue}
+                      onOpenIssue={onOpenIssueNewTab}
                       siteUrl={siteUrl}
                     />
                   );
@@ -909,7 +907,7 @@ export function Timeline({
             if (flagSpace && effectiveSpaces.size > 0) setSpaceFilter(new Set([...effectiveSpaces, flagSpace.key]));
             if (workFilter.size > 0) setWorkFilter(new Set());
           }}
-          onOpen={() => void onOpenIssue(createdFlag.issueKey)}
+          onOpen={() => void onOpenIssueNewTab(createdFlag.issueKey)}
           onDismiss={() => setCreatedFlag(null)}
         />
       )}
